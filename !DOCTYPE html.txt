@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Celebration</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial Rounded MT Bold', cursive, sans-serif;
+    background: #f0f0f0;
+  }
+
+  /* First interface styles */
+  #first {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #87ceeb;
+  }
+  #first h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  #first button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff69b4;
+    color: #fff;
+    transition: background 0.3s;
+  }
+  #first button:hover {
+    background-color: #ff85c1;
+  }
+
+  /* Birthday scene styles */
+  #second {
+    display: none; /* Hidden initially */
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    font-family: 'Arial Rounded MT Bold', cursive, sans-serif;
+    color: #fff;
+  }
+
+  .container {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 2;
+  }
+  #second h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+  #second p {
+    font-size: 1.5em;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.4;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  }
+
+  /* Decorations: stars and balloons container styles */
+  #stars, #balloons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Twinkling Stars */
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
+  /* Balloons style */
+  .balloon {
+    position: absolute;
+    bottom: -100px;
+    border-radius: 50% / 60%;
+    opacity: 0.9;
+    animation: floatUp 15s linear forwards;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-120vh); }
+  }
+
+  /* Different balloon sizes for variety */
+  .balloon:nth-child(1) { background-color: #ff4e50; width: 40px; height: 70px; left: 10%; }
+  .balloon:nth-child(2) { background-color: #f9d71c; width: 50px; height: 80px; left: 25%; }
+  .balloon:nth-child(3) { background-color: #50e3c2; width: 45px; height: 75px; left: 40%; }
+  .balloon:nth-child(4) { background-color: #f9a825; width: 55px; height: 85px; left: 55%; }
+  .balloon:nth-child(5) { background-color: #ab47bc; width: 40px; height: 70px; left: 70%; }
+  .balloon:nth-child(6) { background-color: #ff7043; width: 50px; height: 80px; left: 85%; }
+</style>
+</head>
+<body>
+
+<!-- First interface: Welcome with button -->
+<div id="first">
+  <h1>Welcome to the Celebration!</h1>
+  <button id="startBtn">Start Birthday Celebration</button>
+</div>
+
+<!-- Second interface: Birthday scene -->
+<div id="second">
+  <div class="container">
+    <h1>Happy Birthday!</h1>
+    <p>Wishing you a day filled with love, laughter, and joy. May all your dreams come true. Have a fantastic birthday celebration!</p>
+  </div>
+  <!-- Stars and balloons decorations -->
+  <div id="stars"></div>
+  <div id="balloons"></div>
+</div>
+
+<script>
+  // Switch from first to second interface
+  document.getElementById('startBtn').addEventListener('click', () => {
+    document.getElementById('first').style.display = 'none';
+    document.getElementById('second').style.display = 'block';
+
+    // Create stars
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+      star.style.animationDuration = (1 + Math.random() * 2) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // Create balloons
+    const balloonsContainer = document.getElementById('balloons');
+    const balloonColors = ['#ff4e50', '#f9d71c', '#50e3c2', '#f9a825', '#ab47bc', '#ff7043'];
+    const numberOfBalloons = 6;
+
+    for (let i = 0; i < numberOfBalloons; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.backgroundColor = balloonColors[i % balloonColors.length];
+      // Random horizontal position
+      balloon.style.left = Math.random() * 90 + '%';
+      // Random size
+      const size = 40 + Math.random() * 20;
+      balloon.style.width = size + 'px';
+      balloon.style.height = (size * 1.4) + 'px';
+      // Random delay for variation
+      balloon.style.animationDelay = Math.random() * 5 + 's';
+
+      balloonsContainer.appendChild(balloon);
+    }
+  });
+</script>
+
+</body>
+</html>
